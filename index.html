@@ -3,165 +3,316 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cute Journal - Naviral — Cozy Daily Planner & Bullet Journal</title>
-  <meta name="description" content="A private, offline-first cozy bullet journal, mood tracker, and habit tracker for iOS. No accounts, no cloud tracking, 100% your data.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <title>Naviral — Bullet Daily Journal, Habit &amp; Mood Diary for iOS</title>
+  <meta name="description" content="Naviral is a calm, 100% offline daily log, 31-day habit grid, and Polaroid mood diary for iPhone. Zero ads, zero accounts, zero tracking across 32 languages.">
   <style>
     :root {
-      --bg: #FDFBF7;
-      --card-bg: #FFFFFF;
-      --text: #2B2927;
-      --text-muted: #736E67;
-      --border: #E8E3DA;
-      --primary: #5A6B5C;
-      --primary-light: #EBF0EC;
-      --accent: #D97E63;
-      --radius: 16px;
+      --paper: #FAF7F0;
+      --paper-dot: rgba(43, 40, 38, 0.14);
+      --card: #FFFFFF;
+      --card-alt: #FDFBF7;
+      --ink: #2B2826;
+      --ink-soft: #5E5953;
+      --ink-faint: #8C857D;
+      --border: #ECE5D8;
+      --amber: #E0A92B;
+      --amber-soft: #FFF6DE;
+      --sage: #6DA387;
+      --sage-soft: #EAF5EF;
+      --radius: 18px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
       padding: 0 20px;
     }
+
     .container {
-      max-width: 760px;
+      max-width: 820px;
       margin: 0 auto;
-      padding: 60px 0 80px;
+      padding: 48px 0 72px;
     }
-    header {
-      text-align: center;
+
+    nav.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
       margin-bottom: 48px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
     }
-    .logo-badge {
+
+    .brand {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #F2EDE2;
-      border: 1px solid var(--border);
-      padding: 6px 16px;
-      border-radius: 999px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-sparkle {
+      color: var(--amber);
+    }
+
+    .top-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
       font-size: 14px;
       font-weight: 600;
-      color: var(--text);
-      margin-bottom: 24px;
     }
-    h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 44px;
+
+    .top-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+
+    .top-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    header.hero {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: -0.5px;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      line-height: 1.18;
       margin-bottom: 16px;
-      line-height: 1.2;
     }
+
     .lead {
-      font-size: 19px;
-      color: var(--text-muted);
-      max-width: 580px;
-      margin: 0 auto 32px;
+      font-size: 18px;
+      color: var(--ink-soft);
+      max-width: 600px;
+      margin: 0 auto 30px;
     }
+
     .cta-group {
       display: flex;
       gap: 12px;
       justify-content: center;
       flex-wrap: wrap;
-      margin-bottom: 48px;
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 12px 24px;
+      padding: 13px 24px;
       border-radius: 12px;
       font-weight: 600;
       font-size: 15px;
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: transform 0.18s ease, opacity 0.18s ease;
     }
+
     .btn-primary {
-      background: var(--text);
-      color: #fff;
+      background: var(--ink);
+      color: #FFFFFF;
     }
+
     .btn-primary:hover {
-      opacity: 0.9;
+      opacity: 0.92;
       transform: translateY(-1px);
     }
+
     .btn-outline {
-      background: var(--card-bg);
-      color: var(--text);
+      background: var(--card);
+      color: var(--ink);
       border: 1px solid var(--border);
     }
+
     .btn-outline:hover {
-      background: #F7F4EE;
+      background: var(--card-alt);
     }
-    .features {
+
+    .section-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      margin-bottom: 18px;
+      color: var(--ink);
+    }
+
+    .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
-      margin-bottom: 48px;
+      margin-bottom: 52px;
     }
+
     .feature-card {
-      background: var(--card-bg);
+      background: var(--card);
       border: 1px solid var(--border);
-      padding: 24px;
       border-radius: var(--radius);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      padding: 22px;
+      box-shadow: 0 3px 10px rgba(43, 40, 38, 0.03);
     }
-    .feature-icon {
-      font-size: 24px;
-      margin-bottom: 12px;
+
+    .feature-tag {
       display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: var(--sage-soft);
+      color: #2F4D35;
     }
+
     .feature-card h3 {
       font-size: 17px;
+      font-weight: 700;
       margin-bottom: 8px;
-      font-weight: 600;
     }
+
     .feature-card p {
       font-size: 14px;
-      color: var(--text-muted);
+      color: var(--ink-soft);
     }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 3px 10px rgba(43, 40, 38, 0.03);
+    }
+
+    .panel-privacy {
+      background: var(--sage-soft);
+      border-color: #C7DFCE;
+    }
+
+    .panel h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .panel p,
+    .panel li {
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    .panel ul {
+      padding-left: 20px;
+      margin: 12px 0;
+    }
+
+    .panel li {
+      margin-bottom: 6px;
+    }
+
+    .support-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .inline-link {
+      color: #2F4D35;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
     footer {
       border-top: 1px solid var(--border);
-      padding-top: 32px;
+      margin-top: 48px;
+      padding-top: 28px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--ink-faint);
       display: flex;
       flex-direction: column;
+      gap: 12px;
       align-items: center;
-      gap: 16px;
-      font-size: 14px;
-      color: var(--text-muted);
     }
-    .nav-links {
+
+    .footer-links {
       display: flex;
-      gap: 20px;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
-    .nav-links a {
-      color: var(--text);
+
+    .footer-links a {
+      color: var(--ink-soft);
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 600;
     }
-    .nav-links a:hover {
-      color: var(--primary);
+
+    .footer-links a:hover {
       text-decoration: underline;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="logo-badge">✦ CUTE JOURNAL · NAVIRAL</div>
-      <h1>Quiet clarity for your days.</h1>
-      <p class="lead">A cozy bullet journal, mood calendar, and habit tracker for iPhone. 100% offline, zero ads, no accounts required.</p>
+    <nav class="topbar" aria-label="Primary Navigation">
+      <a href="#top" class="brand">Naviral <span class="brand-sparkle">✦</span></a>
+      <div class="top-links">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#support">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Help Center</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="pill-badge">100% Offline · Zero Ads · No Account Required</div>
+      <h1>Quiet clarity for your daily pages.</h1>
+      <p class="lead">
+        Naviral brings rapid daily logging, a 31-day habit grid, pastel moods, Polaroid memories,
+        and printable PDF booklets to iPhone—completely private on your device across 32 languages.
+      </p>
       <div class="cta-group">
         <a href="https://apps.apple.com/app/id6838492309" target="_blank" rel="noopener" class="btn btn-primary">
-          🍎 Download on App Store
-        </a>
-        <a href="https://www.facebook.com/groups/3122863744570816/" target="_blank" rel="noopener" class="btn btn-outline">
-          👥 Facebook Community
+          Download on the App Store
         </a>
         <a href="support.html" class="btn btn-outline">
           Help &amp; Support
@@ -172,38 +323,84 @@
       </div>
     </header>
 
-    <section class="features">
-      <div class="feature-card">
-        <span class="feature-icon">🔒</span>
-        <h3>100% Private & Offline</h3>
-        <p>No servers, no tracking, no account creation. Your thoughts and daily records stay safely on your device.</p>
+    <section id="features" aria-labelledby="features-heading">
+      <h2 class="section-title" id="features-heading">Everything inside Naviral</h2>
+      <div class="features-grid">
+        <article class="feature-card">
+          <span class="feature-tag">Daily Log</span>
+          <h3>Rapid Bullet Notation</h3>
+          <p>Capture tasks, events, and notes in seconds with clear symbols, one-tap completion, tomorrow migration, and a multi-month Future Log.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">Pastel Stationery</span>
+          <h3>5 Themes &amp; 3 Paper Styles</h3>
+          <p>Switch between Warm Cream, Strawberry Milk, Matcha Sage, Lavender, and Honey Peach on Dotted, Lined, or Plain paper with Cozy or Classic fonts.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">Creative Pages</span>
+          <h3>24 Vector Stickers &amp; Polaroids</h3>
+          <p>Attach a daily memory photo inside a Polaroid frame, pick from 5 pastel moods, decorate with 24 crisp stickers, and share clean ✦ Naviral recap cards.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">Gentle Streaks</span>
+          <h3>Mood Calendar &amp; 31-Day Grid</h3>
+          <p>Watch your month fill with soothing mood dots, browse your Polaroid Memory Wall, and track daily habits on a 31-day bead matrix.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">On-Device Security</span>
+          <h3>Face ID &amp; Local Reminders</h3>
+          <p>Lock private pages with Face ID or Passcode and schedule gentle on-device daily reminders with zero journal text shown on lock screens.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">True Ownership</span>
+          <h3>Local Backups &amp; Book PDF</h3>
+          <p>Export your full journal archive as a portable <code>.bujo</code> file, local <code>.zip</code> archive, or printable PDF booklet—available in 32 languages.</p>
+        </article>
       </div>
-      <div class="feature-card">
-        <span class="feature-icon">⚡</span>
-        <h3>Rapid Bullet Logging</h3>
-        <p>Log tasks, notes, events, and inspirations with tactile dot grids and authentic bullet journaling notation.</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">🌱</span>
-        <h3>Habit & Mood Tracking</h3>
-        <p>Build daily streaks, record moods, and attach a single polaroid-style daily memory photo.</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">📦</span>
-        <h3>Export & Backups</h3>
-        <p>Export your full journal archive as printable PDF booklets or secure ZIP files at any moment.</p>
+    </section>
+
+    <section class="panel panel-privacy" id="privacy" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">100% Private &amp; Offline by Design</h2>
+      <p>
+        Naviral operates with zero backend servers, zero user accounts, zero ads, and zero analytics SDKs.
+        Every entry, habit, mood log, and photo remains exclusively on your iPhone.
+      </p>
+      <ul>
+        <li><strong>Local Sandbox Only:</strong> Journals, habits, moods, and Polaroid photos stay strictly on your device.</li>
+        <li><strong>Optional Permissions:</strong> Photo Library, Face ID, and Local Notifications work solely on-device and can be disabled anytime.</li>
+        <li><strong>Portable Backups:</strong> Save <code>.bujo</code>, <code>.zip</code>, or printable PDF files directly via the iOS Files app or transfer locally to another device.</li>
+      </ul>
+      <p>
+        Read the full policy on <a href="privacy.html" class="inline-link">privacy.html</a>.
+      </p>
+    </section>
+
+    <section class="panel" id="support" aria-labelledby="support-heading">
+      <h2 id="support-heading">Support &amp; Community</h2>
+      <p>
+        Have a question about restoring a local backup, exporting a PDF booklet, or switching between 32 languages?
+        Reach out directly or visit our community hub.
+      </p>
+      <div class="support-links">
+        <a href="mailto:naviralhelp@gmail.com" class="btn btn-primary">Email naviralhelp@gmail.com</a>
+        <a href="support.html" class="btn btn-outline">Read Full FAQ</a>
+        <a href="https://www.facebook.com/groups/3122863744570816/" target="_blank" rel="noopener" class="btn btn-outline">Facebook Community</a>
       </div>
     </section>
 
     <footer>
-      <div class="nav-links">
-        <a href="https://www.facebook.com/groups/3122863744570816/" target="_blank" rel="noopener">Facebook Community</a>
-        <span>•</span>
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6838492309" target="_blank" rel="noopener">App Store</a>
         <a href="privacy.html">Privacy Policy</a>
-        <span>•</span>
-        <a href="support.html">Support & Contact</a>
+        <a href="support.html">Support &amp; FAQ</a>
+        <a href="mailto:naviralhelp@gmail.com">naviralhelp@gmail.com</a>
       </div>
-      <p>© 2026 Cute Journal - Naviral. All rights reserved.</p>
+      <p>&copy; 2027 Naviral. All rights reserved.</p>
     </footer>
   </div>
 </body>

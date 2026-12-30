@@ -3,61 +3,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Support & Help Center — Cute Journal - Naviral</title>
-  <meta name="description" content="Support and FAQ for Cute Journal - Naviral, a cozy offline daily bullet journal for iOS.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <title>Support &amp; Help Center — Naviral</title>
+  <meta name="description" content="Support and FAQ for Naviral, a calm 100% offline daily journal, habit tracker, and mood diary for iOS.">
   <style>
     :root {
-      --bg: #FDFBF7;
-      --card-bg: #FFFFFF;
-      --text: #2B2927;
-      --text-muted: #736E67;
-      --border: #E8E3DA;
-      --primary: #5A6B5C;
-      --radius: 16px;
+      --paper: #FAF7F0;
+      --paper-dot: rgba(43, 40, 38, 0.14);
+      --card: #FFFFFF;
+      --ink: #2B2826;
+      --ink-soft: #5E5953;
+      --ink-faint: #8C857D;
+      --border: #ECE5D8;
+      --amber: #E0A92B;
+      --sage: #2F4D35;
+      --radius: 18px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.7;
       padding: 0 20px;
     }
+
     .container {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
-      padding: 60px 0 80px;
+      padding: 48px 0 80px;
     }
+
+    nav.topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-sparkle { color: var(--amber); }
+
+    .top-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .top-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+
+    .top-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
     .back-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: var(--text-muted);
+      color: var(--ink-soft);
       text-decoration: none;
       font-size: 14px;
-      font-weight: 500;
-      margin-bottom: 24px;
-    }
-    .back-link:hover { color: var(--text); }
-    h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 38px;
       font-weight: 600;
-      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+
+    .back-link:hover { color: var(--ink); }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
       margin-bottom: 8px;
     }
+
     .subtitle {
       font-size: 16px;
-      color: var(--text-muted);
-      margin-bottom: 36px;
+      color: var(--ink-soft);
+      margin-bottom: 32px;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
     }
+
     .contact-card {
-      background: var(--card-bg);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
@@ -65,88 +117,108 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      box-shadow: 0 3px 10px rgba(43, 40, 38, 0.025);
     }
+
     .contact-item {
       display: flex;
       align-items: flex-start;
       gap: 14px;
     }
-    .contact-item span.icon {
-      font-size: 22px;
-    }
+
+    .contact-item span.icon { font-size: 22px; }
+
     .contact-item h4 {
       font-size: 15px;
       margin-bottom: 2px;
-      font-weight: 600;
+      font-weight: 700;
     }
+
     .contact-item p {
       font-size: 14px;
-      color: var(--text-muted);
+      color: var(--ink-soft);
       margin: 0;
     }
+
     .contact-item a {
-      color: var(--primary);
+      color: var(--sage);
       font-weight: 600;
       text-decoration: none;
     }
-    .contact-item a:hover {
-      text-decoration: underline;
-    }
+
+    .contact-item a:hover { text-decoration: underline; }
+
     h2 {
-      font-size: 22px;
-      font-weight: 600;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 23px;
+      font-weight: 700;
       margin-bottom: 16px;
-      color: var(--text);
+      color: var(--ink);
     }
+
     .faq-list {
       display: flex;
       flex-direction: column;
       gap: 14px;
       margin-bottom: 40px;
     }
+
     .faq-item {
-      background: var(--card-bg);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 18px 20px;
+      box-shadow: 0 3px 10px rgba(43, 40, 38, 0.025);
     }
+
     .faq-item h3 {
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 8px;
-      color: var(--text);
+      color: var(--ink);
     }
+
     .faq-item p {
       font-size: 14px;
-      color: #55514C;
+      color: var(--ink-soft);
       margin: 0;
-      line-height: 1.6;
+      line-height: 1.65;
     }
+
+    code {
+      background: #F4EFE6;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding-top: 28px;
       text-align: center;
       font-size: 14px;
-      color: var(--text-muted);
+      color: var(--ink-faint);
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <a href="index.html" class="back-link">← Back to Cute Journal - Naviral</a>
-    <h1>Cute Journal - Naviral Help & Support</h1>
-    <div class="subtitle">We are here to help you keep your daily planning clear and distraction-free.</div>
+    <nav class="topbar" aria-label="Primary Navigation">
+      <a href="index.html" class="brand">Naviral <span class="brand-sparkle">✦</span></a>
+      <div class="top-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://apps.apple.com/app/id6838492309" target="_blank" rel="noopener">App Store</a>
+      </div>
+    </nav>
+
+    <a href="index.html" class="back-link">← Back to Naviral</a>
+    <h1>Naviral Help &amp; Support</h1>
+    <div class="subtitle">We are here to help you keep your daily planning calm and uncluttered.</div>
 
     <div class="contact-card">
       <div class="contact-item">
-        <span class="icon">👥</span>
-        <div>
-          <h4>Community (Facebook Group)</h4>
-          <p>Share daily spreads, planning routines, habit ideas, and chat with fellow planners:</p>
-          <a href="https://www.facebook.com/groups/3122863744570816/" target="_blank" rel="noopener">Minimalist Planning &amp; Bullet Journaling →</a>
-        </div>
-      </div>
-      <div class="contact-item" style="border-top: 1px solid var(--border); padding-top: 16px;">
         <span class="icon">✉️</span>
         <div>
           <h4>Direct Support via Email</h4>
@@ -154,43 +226,56 @@
           <a href="mailto:naviralhelp@gmail.com">naviralhelp@gmail.com</a>
         </div>
       </div>
+      <div class="contact-item" style="border-top: 1px solid var(--border); padding-top: 16px;">
+        <span class="icon">👥</span>
+        <div>
+          <h4>Community (Facebook Group)</h4>
+          <p>Share daily spreads, planning routines, habit ideas, and connect with fellow journalers:</p>
+          <a href="https://www.facebook.com/groups/3122863744570816/" target="_blank" rel="noopener">Join the Naviral Community →</a>
+        </div>
+      </div>
     </div>
 
     <h2>Frequently Asked Questions (FAQ)</h2>
     <div class="faq-list">
       <div class="faq-item">
-        <h3>Does Cute Journal - Naviral require an internet connection?</h3>
-        <p>No. Cute Journal - Naviral is 100% offline-first on iPhone. All your notes, daily logs, habits, and photos are saved directly on your device. You can journal on flights, in the wilderness, or anywhere without cell reception.</p>
+        <h3>Does Naviral require an internet connection or account?</h3>
+        <p>No. Naviral is 100% offline-first on iPhone with zero accounts and zero ads. All your daily logs, habits, moods, and Polaroid photos are saved directly on your device so you can write anywhere without cell reception.</p>
       </div>
 
       <div class="faq-item">
-        <h3>How do I backup my data?</h3>
-        <p>Open Cute Journal - Naviral, tap the settings icon in the top navigation bar, and select "Backup & Export". You can generate a complete ZIP archive or export your entries as a clean, printable PDF booklet.</p>
+        <h3>Which languages, pastel themes, and stickers does Naviral include?</h3>
+        <p>Naviral includes 32 built-in languages, 5 pastel themes (Warm Cream, Strawberry Milk, Matcha Sage, Lavender, and Honey Peach), 3 paper styles (Dotted, Lined, and Plain), Cozy or Classic heading fonts, and 24 crisp vector stickers for your daily Polaroid cards—all customizable in the Theme Picker and Settings.</p>
       </div>
 
       <div class="faq-item">
-        <h3>How do I restore data on a new device?</h3>
-        <p>In the "Backup & Export" menu on your new device, select "Restore Data" and choose your previously exported ZIP archive. All your entries, habit history, and photos will be restored automatically.</p>
+        <h3>How do I back up my data?</h3>
+        <p>Open Naviral, tap the settings icon in the top bar, and open Backup &amp; Export. You can export a portable <code>.bujo</code> or <code>.zip</code> archive to save locally via the iOS Files app, or export your entries as a clean, printable PDF booklet.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Are my photos uploaded anywhere?</h3>
-        <p>Never. When you add a daily photo to your journal, a copy is stored in Cute Journal - Naviral's local sandboxed folder on your iPhone. We do not have servers, and we never view or transmit your photos.</p>
+        <h3>How do I restore data on a new iPhone?</h3>
+        <p>In the Backup &amp; Export menu on your new iPhone, tap Restore Data and choose your previously exported <code>.bujo</code> or <code>.zip</code> backup file from the Files app. All your entries, habit streaks, moods, and photos will be restored locally.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Are my photos or entries uploaded anywhere?</h3>
+        <p>Never. When you attach a daily Polaroid memory photo, a copy is stored exclusively inside Naviral's local sandboxed folder on your iPhone. We do not operate servers, and we never view, sync, or transmit your photos or entries.</p>
       </div>
 
       <div class="faq-item">
         <h3>How do I lock my journal or turn on daily reminders?</h3>
-        <p>Open Settings inside Cute Journal - Naviral to optionally enable Face ID / Passcode App Lock or customize a gentle daily local reminder time. Both features work 100% on-device and can be turned off at any time.</p>
+        <p>Open Settings inside Naviral to optionally enable Face ID / Passcode App Lock or set a gentle daily local reminder time. Both features work 100% on-device and can be turned off at any time.</p>
       </div>
 
       <div class="faq-item">
         <h3>How do I delete my data?</h3>
-        <p>You can delete individual entries anytime directly within the app. If you wish to completely wipe all data, you can use the "Reset Data" option in settings or uninstall the app from your device.</p>
+        <p>You can delete individual entries anytime directly within Naviral. If you wish to completely clear all data, use the Reset Data option in Settings or uninstall the app from your iPhone.</p>
       </div>
     </div>
 
     <footer>
-      <p>© 2026 Cute Journal - Naviral. All rights reserved.</p>
+      <p>&copy; 2027 Naviral. All rights reserved.</p>
     </footer>
   </div>
 </body>
